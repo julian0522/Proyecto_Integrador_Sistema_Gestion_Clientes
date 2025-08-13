@@ -1,0 +1,55 @@
+@startuml Gestion_Clientes
+title Diagrama de Clases - Gestión de Clientes
+
+' ==== ENUM ====
+enum UserRol {
+    ADMINISTRADOR
+    ESTANDAR
+}
+
+' ==== CLASE HISTORIAL ====
+class ActionHistory {
+    - description: String
+    - time: long
+    + ActionHistory(description: String)
+    + getDescription(): String
+    + getTime(): long
+    + toString(): String
+}
+
+' ==== CLASE USUARIO ====
+class User {
+    - id: int
+    - name: String
+    - userName: String
+    - password: String
+    - rol: UserRol
+    - actionHistories: ActionHistory[]
+    + User(name: String, userName: String, password: String, rol: UserRol, id: Integer)
+    + User(name: String, userName: String, password: String, id: Integer)
+    + getId(): int
+    + getName(): String
+    + getUserName(): String
+    + getPassword(): String
+    + getRol(): UserRol
+    + addHistory(description: String): void
+    + getHistories(): ActionHistory[]
+}
+
+' ==== CLASE SERVICIO ====
+class UserService {
+    - users: User[]
+    + createUser(userCreator: User, newUser: User): boolean
+    + searchUserById(id: int): User
+    + searchUserByUserName(userName: String): User
+    + updateUser(userCreator: User, id: int, name: String, newPassword: String, currentPassword: String): boolean
+    + deleteUser(userCreator: User, id: int): boolean
+    + login(userName: String, password: String): User
+}
+
+' ==== RELACIONES ====
+User "1" *-- "many" ActionHistory : tiene >
+User "1" -- "1" UserRol : rol
+UserService "1" o-- "many" User : gestiona >
+
+@enduml
