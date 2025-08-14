@@ -49,7 +49,7 @@ class UserService {
 
 ' ==== RELACIONES ====
 User "1" *-- "many" ActionHistory : tiene >
-User "1" -- "1" UserRol : rol
+User "1" --> "1" UserRol : rol
 UserService "1" o-- "many" User : gestiona >
 
 @enduml
